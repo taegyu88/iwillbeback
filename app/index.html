@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko" class="native">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>I will be back · 아윌비백</title>
+  <script>
+    // the Instagram profile's link (iwillbeback.kr; Instagram changes links only in its phone app) on a phone, inside
+    // Instagram: on to the phone's own store at once, by way of get/ (2026-12-04, the user: "프로필에 있는 URL 주소도
+    // 아이폰이 누르면 앱스토어 다운로드 받기로, 안드로이드폰이 누르면 플레이스토어 다운로드로 이동될 수 있는 주소로").
+    // Only the bare address: a link with more to it (a 같이 백패킹 flag, a place) opens the game as it is; and once a
+    // visit, so coming back from the store (get/'s web button) opens the game
+    (function () {
+      var ua = navigator.userAgent || '';
+      if (!/Instagram/.test(ua) || !/iPhone|iPad|iPod|Android/.test(ua)) return;
+      if (location.search || location.hash || !/^\/(index\.html)?$/.test(location.pathname)) return;
+      try { if (sessionStorage.getItem('iwb.storeJump')) return; sessionStorage.setItem('iwb.storeJump', '1'); } catch (e) { return; }
+      location.replace('/get/');
+    })();
+  </script>
+  <meta name="description" content="선자령, 굴업도, 무랭게티, 금능해변, 후모톳바라. 실제 지형과 오늘 날씨 그대로 걷고, 텐트 치고, 하룻밤 자요. 같은 박지에 온 캠퍼와 목소리로 이야기해요.">
+  <link rel="canonical" href="https://iwillbeback.kr/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="I will be back · 아윌비백">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://iwillbeback.kr/">
+  <meta property="og:title" content="I will be back · 아윌비백 | 설치 없이 바로 떠나는 백패킹">
+  <meta property="og:description" content="선자령, 굴업도, 무랭게티, 금능해변, 후모톳바라. 실제 지형과 오늘 날씨 그대로 걷고, 텐트 치고, 하룻밤 자요. 같은 박지에 온 캠퍼와 목소리로 이야기해요.">
+  <meta property="og:image" content="https://iwillbeback.kr/assets/og.jpg?v=20261122">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="파란 하늘 아래 풀밭 언덕을 걷는 캠퍼들과 말랑한 풍선 글씨 I WILL BE BACK 로고">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0f241f">
+  <meta name="google-adsense-account" content="ca-pub-5192859758441209">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="아윌비백">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Song+Myung&family=IBM+Plex+Sans+KR:wght@700&display=swap">
+  <link rel="stylesheet" href="css/style.cb241050be.css">
+  <link rel="preload" as="image" href="assets/splash/main-tall.webp" media="(orientation: portrait)">
+  <link rel="preload" as="image" href="assets/splash/main-wide.webp" media="(orientation: landscape)">
+  <link rel="preload" as="image" href="assets/logo/iwillbeback.webp">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+  </script>
+</head>
+<body>
+  <canvas id="scene" tabindex="0" aria-label="3D 장면"></canvas>
+  <div id="ui"></div>
+  <div id="boot" role="status" aria-label="불러오는 중">
+    <picture class="boot-art">
+      <source media="(orientation: landscape)" srcset="assets/splash/main-wide.webp">
+      <img src="assets/splash/main-tall.webp" alt="" fetchpriority="high">
+    </picture>
+    <div class="boot-top"><div class="logo"><h1><img class="logo-mark" src="assets/logo/iwillbeback.webp" alt="I will be back · 아윌비백" width="1000" height="919"></h1><p class="ko" aria-hidden="true">아윌비백</p><small>실제 날씨로 떠나는 백패킹</small></div></div>
+    <div class="boot-load"><div class="bar"><i></i></div><p>실제 지형을 불러오는 중…</p></div>
+  </div>
+  <script>
+    // the logo waits for its Korean line's face (a moment) so it never shows in a stand-in face first
+    (function () { var b = document.getElementById('boot'); var on = function () { b.classList.add('fonts'); };
+      try { Promise.race([document.fonts.load('400 30px Jua', '아윌비백'), new Promise(function (r) { setTimeout(r, 1500); })]).then(on, on); } catch (e) { on(); } })();
+  </script>
+  <p id="boot-error" hidden></p>
+  <section id="intro" hidden>
+    <div>
+      <h1>아윌비백</h1>
+      <p><b>실제 지형과 오늘 날씨로 걷는 무료 3D 온라인 백패킹 게임이에요.</b> 선자령, 굴업도, 무랭게티, 금능해변, 후모톳바라를 실제 높낮이 그대로 만들었어요. 지금 그곳에 눈이 오면 게임에도 눈이 오고, 바다는 실제 물때대로 차고 빠져요.</p>
+      <p>텐트를 손으로 치고, 요리를 하고, 같은 박지에 온 사람들과 글과 목소리로 이야기하며 하룻밤을 보내요.</p>
+      <p>이 브라우저에서는 3D 화면을 열 수 없어요. 크롬이나 사파리 최신 버전으로 열거나, 휴대폰 앱으로 만나요.</p>
+      <p><a class="b" href="https://iwillbeback.kr/get/">앱 받기</a></p>
+      <h2>진짜로 떠날 때 보는 박지 안내</h2>
+      <ul>
+        <li><a href="https://iwillbeback.kr/guide/seonjaryeong/">선자령</a>: 코스와 시간, 정상의 추위, 야영 규정</li>
+        <li><a href="https://iwillbeback.kr/guide/gulupdo/">굴업도</a>: 홀수일과 짝수일 배편, 개머리언덕 가는 길</li>
+        <li><a href="https://iwillbeback.kr/guide/mureungeti/">무랭게티</a>: 만조 때 잠기는 길, 달마다 해가 지는 자리</li>
+        <li><a href="https://iwillbeback.kr/guide/geumneung/">금능해변</a>: 첫 백패킹으로 좋은 제주 야영장</li>
+        <li><a href="https://iwillbeback.kr/guide/fumotoppara/">후모톳바라</a>: 예약이 열리는 날, 다이아몬드 후지 날짜</li>
+        <li><a href="https://iwillbeback.kr/guide/first/">첫 백패킹 준비</a> · <a href="https://iwillbeback.kr/guide/tide/">물때 읽는 법</a></li>
+      </ul>
+      <p><a href="https://iwillbeback.kr/about/">게임 소개</a> · <a href="https://iwillbeback.kr/news/">업데이트 소식</a> · <a href="https://iwillbeback.kr/support.html">도움말·사업자 정보</a> · <a href="https://iwillbeback.kr/privacy.html">개인정보처리방침</a></p>
+    </div>
+  </section>
+  <noscript><style>#boot, #scene { display: none !important; } #intro { display: block !important; }</style></noscript>
+  <script type="module" src="js/app.58e1c9d800.js"></script>
+</body>
+</html>
