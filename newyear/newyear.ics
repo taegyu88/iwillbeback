@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//iwillbeback.kr//newyear//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:newyear-2027@iwillbeback.kr
+DTSTAMP:20261226T000000Z
+DTSTART:20261231T145000Z
+DTEND:20261231T151500Z
+SUMMARY:아윌비백 새해 카운트다운 (선자령 정상)
+DESCRIPTION:밤 11시 50분까지 선자령 정상의 큰 종 앞으로 
+ 와요. 10초 전부터 하늘 가득 숫자가 뜨고\, 새해 되는 
+ 순간 종이 울리면 10분 동안 불꽃놀이가 이어져요.\nhttp
+ s://iwillbeback.kr/
+URL:https://iwillbeback.kr/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:곧 새해예요. 선자령 정상에서 만나요!
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
